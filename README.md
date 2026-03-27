@@ -1,15 +1,15 @@
-# 尊爵房產AI套利系統 - Streamlit 完整專案版
+# 尊爵房產AI套利系統 - Streamlit 除錯修正版
 
-這是依照你提供的 React/TypeScript 程式封裝出的 Streamlit 可部署版本。
+這版已將 React/TypeScript 主程式預先打包成單一內嵌 JS，
+避免在 Streamlit iframe 裡再用 Babel 即時轉譯，穩定度更高。
 
 ## 檔案內容
 - `app.py`：Streamlit 主程式
-- `index.html`：可嵌入的前端單頁
+- `index.html`：已內嵌打包後 JS 的單頁檔
 - `requirements.txt`：Python 套件需求
-- `source_reference.ts`：原始上傳程式碼備份
 - `README.md`：部署說明
 
-## 本機測試
+## 本機執行
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
@@ -25,7 +25,6 @@ streamlit run app.py
 7. Main file path 填 `app.py`
 8. 按 `Deploy`
 
-## 注意
-- `index.html` 與 `app.py` 必須在同一層
-- 此頁面使用外部 CDN 載入 React、Tailwind 與 Babel
-- 需網路連線才能正常顯示
+## 備註
+- 這版仍使用 Tailwind CDN 載入樣式，所以部署時需要能連外
+- 但 React、ReactDOM、lucide-react 與主程式已不再依賴外部 JS CDN
